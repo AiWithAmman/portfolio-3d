@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syed Kazmi</title>
+<meta name="description" content="Syed Kazmi, software engineer. Computer Science, Software Engineering at Texas A&M University at Galveston.">
+<meta name="claude:search" content="A personal portfolio website for a software engineering student, built with three.js. About ninety thousand glowing particles spell the owner's name, then reshape into new forms as you scroll through about, projects, experience, skills and contact sections, and scatter away from the cursor. Dark, cinematic, particle-art style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05060a;--ink:#eef1f6;--dim:#a2abb9;--line:rgba(255,255,255,.1);--acc:#9ec9ff;--hot:#ff8a6a;--sans:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:125%;line-height:1.05;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(#05060a 30%,rgba(5,6,10,0));display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,4vw,56px)}
+.mk{font-weight:800;font-stretch:125%;font-size:16px;text-decoration:none}
+nav{display:flex;gap:clamp(14px,2.4vw,30px)}
+nav a{font-size:14px;color:var(--dim);text-decoration:none;transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink)}
+.foot{position:fixed;z-index:20;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);bottom:22px;display:flex;justify-content:space-between;font:12px var(--mono);color:var(--dim);pointer-events:none}
+@media(max-width:560px){nav a:nth-child(2){display:none}}
+</style>
+<header><a class="mk" href="#hero">Syed Kazmi</a><nav id="nav"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+<div class="foot"><span id="sec">01 / 06 · Name</span><span id="hint">Scroll to reshape</span></div>
+
+<style>
+main{position:relative;z-index:5}
+section{min-height:100vh;display:flex;align-items:center;padding:110px clamp(16px,5vw,64px) 90px}
+.pan{max-width:600px;width:100%;background:rgba(6,8,13,.6);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.k{font:500 12px var(--mono);color:var(--acc);display:block;margin-bottom:14px}
+h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:16px}
+.lead{color:#c9d0db;font-size:17px;max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.25);transition:background .25s,border-color .25s}
+.btn.p{background:var(--ink);color:#07080b;border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}.btn.p:hover{background:#fff}
+#hero{flex-direction:column;justify-content:flex-end;text-align:center;padding-bottom:12vh}
+#hero h1{font-size:clamp(44px,9vw,120px);font-weight:900}
+#hero .sub{font-size:clamp(17px,1.6vw,19px);color:#d3d9e3;max-width:44ch;margin:0 auto}
+#hero .btns{justify-content:center}
+@media(max-width:760px){.pan{margin-top:38vh}#hero{padding-bottom:16vh}}
+</style>
+<main>
+<section id="hero" data-label="Name">
+  <h1 class="sr">Syed Kazmi</h1>
+  <p class="sub">Software engineer. Computer Science, Software Engineering at Texas A&amp;M University at Galveston. I build software people actually use.</p>
+  <div class="btns"><a class="btn p" href="#work">View work</a><a class="btn" href="#contact">Get in touch</a></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:26px;background:var(--line);border-radius:12px;overflow:hidden}
+.stats div{background:rgba(6,8,12,.75);padding:16px 18px}
+.stats b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;font-stretch:115%;line-height:1.1}
+.stats b.h{color:var(--hot)}
+.stats span{font-size:13.5px;color:var(--dim)}
+</style>
+<section id="about" data-label="About">
+  <div class="pan">
+    <span class="k">About</span>
+    <h2>Engineering with a designer's eye</h2>
+    <p class="lead">I'm a CS student who ships: Chrome extensions on the Web Store, hackathon apps built in a weekend, and machine learning work that gets audited, not just trained. I also TA a SQL database course and tutor pre-calculus, so explaining hard ideas simply is part of my week.</p>
+    <div class="stats">
+      <div><b class="h">1,390+</b><span>installs on KMNO4 AI Assistant</span></div>
+      <div><b>5.0</b><span>Chrome Web Store rating</span></div>
+      <div><b>3rd</b><span>TAMUG Hackathon 2024</span></div>
+      <div><b>2</b><span>teaching roles at TAMUG</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;gap:12px;margin-top:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(5,7,11,.55);transition:border-color .3s}
+.card:hover{border-color:rgba(158,201,255,.45)}
+.card .m{font:500 12px var(--mono);color:var(--dim)}
+.card h3{font-size:20px;font-stretch:112%;margin:6px 0 8px}
+.card p{font-size:15px;color:#c5ccd7}
+.card p b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font:500 11.5px var(--mono);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:#b9c3d2}
+</style>
+<section id="work" data-label="Work">
+  <div class="pan">
+    <span class="k">Selected work</span>
+    <h2>Things I've built</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.tl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:15px 0;border-top:1px solid var(--line)}
+.tl b{font-size:17px;font-weight:700}
+.tl em{font:500 12px var(--mono);color:var(--dim);font-style:normal;text-align:right}
+.tl small{font-size:14px;color:var(--dim)}
+.tl p{grid-column:1/-1;font-size:15px;color:#c5ccd7;margin-top:4px}
+@media(max-width:520px){.tl div{grid-template-columns:1fr}.tl em{text-align:left}}
+</style>
+<section id="experience" data-label="Experience">
+  <div class="pan">
+    <span class="k">Experience</span>
+    <h2>Where I've worked</h2>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;gap:18px}
+.sk h3{font-size:14px;font-stretch:100%;font-weight:600;color:var(--dim);margin-bottom:8px}
+.sk .tags{margin-top:0}
+.sk .tags span{font-size:13px;padding:6px 12px}
+</style>
+<section id="skills" data-label="Skills">
+  <div class="pan">
+    <span class="k">Toolkit</span>
+    <h2>Skills</h2>
+    <div class="sk" id="skl"></div>
+  </div>
+</section>
+
+<style>
+#contact{flex-direction:column;justify-content:flex-end;text-align:center;padding-bottom:14vh}
+#contact .lead{margin:0 auto}
+#contact .btns{justify-content:center}
+#contact footer{margin-top:36px;font-size:13px;color:var(--dim)}
+</style>
+<section id="contact" data-label="Contact">
+  <h2 class="sr">Contact</h2>
+  <p class="lead">Open to software engineering internships and new-grad roles. Reach out on LinkedIn or see my code on GitHub.</p>
+  <div class="btns"><a class="btn p" href="https://linkedin.com/in/syedkazmi-f1">LinkedIn</a><a class="btn" href="https://github.com/AiWithAmman">GitHub</a></div>
+  <footer>© 2026 Syed Kazmi · Built with three.js</footer>
+</section>
+</main>
+
+<script>
+{
+const P=[
+ {t:"Lumen",m:"Meta Global AI Developer Hackathon · Nov 2026",d:"Co-built a voice and camera web app that helps blind and low-vision users find objects they put down. <b>SAM 3.1 tracks objects, Muse Spark routes spoken requests.</b>",s:["Python","FastAPI","SAM 3.1","Muse Spark"]},
+ {t:"Pneumonia X-ray bias audit",m:"ML research · Dec 2026",d:"DenseNet-121 on 5,800+ children's chest X-rays, split by patient. <b>Still scored 0.956 AUROC with the lungs blacked out, exposing the bias behind its 0.971.</b>",s:["PyTorch","scikit-learn"]},
+ {t:"Poker Bot",m:"TAMU Datathon · Nov 2026",d:"Heads-up Short Deck PLO5 bot that acts by expected value. <b>Monte Carlo equity, live opponent tracking, under an 8-second time bank.</b>",s:["Python","NumPy","FastAPI"]},
+ {t:"KMNO4 AI Assistant",m:"Chrome extension · Published",d:"An AI assistant on any webpage, built on Manifest V3 and the Mistral AI API. <b>1,390+ installs with a 5.0 rating.</b>",s:["JavaScript","Manifest V3","Mistral AI"]},
+ {t:"Parody Express",m:"Web POS app · Team project",d:"Point-of-sale layouts designed in Figma for workflow speed, then built as responsive pages with teammates.",s:["Figma","HTML","CSS"]}
+];
+const J=[
+ {t:"Teaching Assistant, SQL Database",o:"Texas A&M University at Galveston",w:"Aug 2026 – now",d:"Homework, grading and labs; helping students debug queries and understand database design."},
+ {t:"Pre-Calculus Tutor",o:"Texas A&M University at Galveston",w:"Aug 2026 – now",d:"Lead small-group sessions on concepts and homework problems."},
+ {t:"Materials & POS Database Assistant",o:"Educational Product Inc, Carrollton",w:"May – Aug 2026",d:"Organized materials and school-supply stock data in the company POS database."},
+ {t:"Front Desk Assistant",o:"Jack K. Williams Library, TAMUG",w:"Aug 2025 – now",d:"Check-ins, room reservations and patron questions."},
+ {t:"Assistant Grader",o:"Kumon Math and Reading Center",w:"2022 – 2023",d:"Graded student worksheets accurately and quickly."}
+];
+const S=[
+ ["Languages",["Python","C++","JavaScript","SQL","HTML/CSS"]],
+ ["Frameworks & libraries",["PyTorch","NumPy","FastAPI","scikit-learn","three.js","Chrome Extensions (MV3)"]],
+ ["Tools",["Git","GitHub","VS Code","Jupyter","MySQL","Figma","Jira","Linux"]],
+ ["Practice",["Agile/Scrum","REST APIs","Monte Carlo simulation","UI/UX design"]]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("cards").innerHTML=P.map(p=>`<article class="card"><span class="m">${e(p.m)}</span><h3>${e(p.t)}</h3><p>${p.d}</p><div class="tags">${p.s.map(x=>`<span>${e(x)}</span>`).join("")}</div></article>`).join("");
+document.getElementById("jobs").innerHTML=J.map(j=>`<div><b>${e(j.t)}</b><em>${e(j.w)}</em><small>${e(j.o)}</small><p>${e(j.d)}</p></div>`).join("");
+document.getElementById("skl").innerHTML=S.map(([h,l])=>`<div><h3>${e(h)}</h3><div class="tags">${l.map(x=>`<span>${e(x)}</span>`).join("")}</div></div>`).join("");
+}
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const canvas=document.getElementById('gl');
+const small=matchMedia('(max-width:760px)').matches;
+const low=small||(navigator.hardwareConcurrency||8)<=4;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=low?45000:90000;
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,low?1.5:2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,200);
+camera.position.set(0,0,10);
+
+let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+async function textPts(str,w){
+  await document.fonts.load('900 200px "Archivo"').catch(()=>{});
+  const c=document.createElement('canvas'),W=2400,H=600;c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  let fs=320;g.font=`900 ${fs}px "Archivo",sans-serif`;
+  while(g.measureText(str).width>W*.94&&fs>60){fs-=10;g.font=`900 ${fs}px "Archivo",sans-serif`;}
+  g.fillText(str,W/2,H/2+10);
+  const d=g.getImageData(0,0,W,H).data,on=[];
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>128)on.push(x,y);
+  let minX=W,maxX=0;for(let i=0;i<on.length;i+=2){minX=Math.min(minX,on[i]);maxX=Math.max(maxX,on[i]);}
+  const s=w/(maxX-minX),cx=(minX+maxX)/2,out=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const k=Math.floor(r()*on.length/2)*2,stray=r()<.06;
+    out[i*3]=(on[k]-cx+r()*2)*s+(stray?(r()-.5)*2:0);out[i*3+1]=(H/2-on[k+1]+r()*2)*s+(stray?(r()-.5)*2:0);out[i*3+2]=(r()-.5)*.3*(stray?8:1);}
+  return out;
+}
+function browserPts(){
+  const out=new Float32Array(N*3),w=4.4,h=3.1;
+  const segs=[];
+  const line=(x1,y1,x2,y2,wt)=>segs.push([x1,y1,x2,y2,wt]);
+  line(-w/2,h/2,w/2,h/2,3);line(-w/2,-h/2,w/2,-h/2,3);line(-w/2,-h/2,-w/2,h/2,2);line(w/2,-h/2,w/2,h/2,2);
+  line(-w/2,h/2-.42,w/2,h/2-.42,2.2);
+  line(-w/2+.3,h/2-.85,w/2-.3,h/2-.85,.0);
+  [[-1.6,.6,1.4],[-1.6,.25,2.6],[-1.6,-.1,2.2],[-1.6,-.45,2.9],[-1.6,-.8,1.8]].forEach(([x,y,l])=>line(x,y,x+l,y,l*.55));
+  const tot=segs.reduce((a,s)=>a+s[4],0);
+  for(let i=0;i<N;i++){let u=r()*tot*1.12,x,y;
+    if(u>tot){const k=Math.floor(r()*3),a=r()*Math.PI*2,rr=Math.sqrt(r())*.09;x=-w/2+.3+k*.28+Math.cos(a)*rr;y=h/2-.21+Math.sin(a)*rr;}
+    else{let s;for(s of segs){if(u<s[4])break;u-=s[4];}const t=r();x=s[0]+(s[2]-s[0])*t+(r()-.5)*.05;y=s[1]+(s[3]-s[1])*t+(r()-.5)*.05;}
+    out[i*3]=x;out[i*3+1]=y;out[i*3+2]=(r()-.5)*.25;}
+  return out;
+}
+function stackPts(){
+  const out=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const k=Math.floor(r()*5),a=r()*Math.PI*2,edge=r()<.55,rr=edge?2.1+(r()-.5)*.06:Math.sqrt(r())*2.1;
+    let x=Math.cos(a)*rr,z=Math.sin(a)*rr,y=(k-2)*.78+(r()-.5)*.03;
+    const ca=Math.cos(.5),sa=Math.sin(.5);const y2=y*ca-z*sa,z2=y*sa+z*ca;
+    out[i*3]=x;out[i*3+1]=y2;out[i*3+2]=z2;}
+  return out;
+}
+function spherePts(){
+  const out=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,rad=Math.sqrt(1-y*y),phi=i*2.39996323;
+    const shell=r()<.85,R=shell?2.3+(r()-.5)*.04:Math.cbrt(r())*1.6;
+    out[i*3]=Math.cos(phi)*rad*R;out[i*3+1]=y*R;out[i*3+2]=Math.sin(phi)*rad*R;
+    if(r()<.12){const a=r()*Math.PI*2,R2=3.1+r()*.5;out[i*3]=Math.cos(a)*R2;out[i*3+1]=(r()-.5)*.05;out[i*3+2]=Math.sin(a)*R2;}}
+  return out;
+}
+
+const shapes=[await textPts('SYED KAZMI',10),await textPts('{ }',3.4),browserPts(),stackPts(),spherePts(),await textPts("LET'S TALK",8.5)];
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(shapes[0],3));
+shapes.forEach((s,i)=>geo.setAttribute('p'+i,new THREE.BufferAttribute(s,3)));
+const col=new Float32Array(N*3),sz=new Float32Array(N),rnd=new Float32Array(N);
+const blue=new THREE.Color(0x9ec9ff),white=new THREE.Color(0xffffff),hot=new THREE.Color(0xff8a6a),tmp=new THREE.Color();
+for(let i=0;i<N;i++){if(r()<.035)tmp.copy(hot);else tmp.copy(blue).lerp(white,r()*.85);const b=.5+r()*.6;
+  col.set([tmp.r*b,tmp.g*b,tmp.b*b],i*3);sz[i]=.8+Math.pow(r(),3)*2.4;rnd[i]=r();}
+geo.setAttribute('aC',new THREE.BufferAttribute(col,3));geo.setAttribute('aS',new THREE.BufferAttribute(sz,1));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
+
+const U={uM:{value:0},uT:{value:0},uPR:{value:renderer.getPixelRatio()*(low?1.25:1)},uMouse:{value:new THREE.Vector3(99,99,0)},uCalm:{value:calm?1:0},
+  uO:{value:[0,1,2,3,4,5].map(()=>new THREE.Vector4(0,0,0,1))}};
+const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+vertexShader:`
+attribute vec3 p0,p1,p2,p3,p4,p5,aC;attribute float aS,aR;
+uniform float uM,uT,uPR,uCalm;uniform vec3 uMouse;uniform vec4 uO[6];
+varying vec3 vC;varying float vA;
+vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+vec3 sel(float i){
+  vec3 p;vec4 o;
+  if(i<.5){p=p0;o=uO[0];}else if(i<1.5){p=ry(p1,sin(uT*.4)*.35);o=uO[1];}else if(i<2.5){p=ry(p2,sin(uT*.35)*.3);o=uO[2];}
+  else if(i<3.5){p=ry(p3,uT*.18);o=uO[3];}else if(i<4.5){p=ry(p4,uT*.12);o=uO[4];}else{p=p5;o=uO[5];}
+  return p*o.w+o.xyz;}
+void main(){
+  float a=floor(uM),f=uM-a;
+  float t=clamp((f-aR*.4)/.6,0.,1.);t=t*t*(3.-2.*t);
+  vec3 A=sel(a),B=sel(min(a+1.,5.));
+  vec3 p=mix(A,B,t);
+  float sc=sin(t*3.14159)*(1.-uCalm);
+  p+=vec3(sin(aR*91.7+uT*.3),cos(aR*53.1+uT*.25),sin(aR*17.3+uT*.2))*1.8*sc;
+  p+=vec3(sin(uT*.7+aR*40.),cos(uT*.6+aR*30.),sin(uT*.5+aR*20.))*.022*(1.-uCalm);
+  vec2 d=p.xy-uMouse.xy;float dl=length(d),k=smoothstep(1.5,0.,dl)*(1.-uCalm);
+  p.xy+=normalize(d+1e-4)*k*.65;p.z+=k*.9;
+  vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+  gl_PointSize=aS*uPR*(9./-mv.z)*(1.+k*.6);
+  vC=aC*(1.+k*1.4+sc*.4);vA=1.;
+}`,
+fragmentShader:`varying vec3 vC;void main(){vec2 q=gl_PointCoord-.5;float a=exp(-dot(q,q)*28.);if(a<.02)discard;gl_FragColor=vec4(vC*a,1.);}`});
+const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;scene.add(pts);
+
+{const M=low?6000:14000,p=new Float32Array(M*3),c=new Float32Array(M*3);
+  for(let i=0;i<M;i++){p.set([(r()-.5)*60,(r()-.5)*36,-r()*40-4],i*3);const b=.15+r()*.4;c.set([b*.8,b*.88,b],i*3);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:.06,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));}
+
+const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:low?0:4});
+const composer=new EffectComposer(renderer,rt);
+composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
+composer.addPass(new RenderPass(scene,camera));
+const VS=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:VS,fragmentShader:`uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb=clamp(c.rgb,0.,30.);gl_FragColor=c;}`}));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.55,.45,.2);composer.addPass(bloom);
+const grain=new ShaderPass({uniforms:{tDiffuse:{value:null},uT:{value:0},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)}},vertexShader:VS,
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float uT;uniform vec2 uRes;varying vec2 vUv;void main(){vec2 d=vUv-.5;float r2=dot(d,d);float ca=.008*r2;
+    vec3 c=vec3(texture2D(tDiffuse,vUv+d*ca).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-d*ca).b);
+    c*=1.-smoothstep(.15,.8,r2*1.4)*.5;float g=fract(sin(dot(floor(vUv*uRes)+fract(uT*7.)*97.,vec2(12.9898,78.233)))*43758.5453);
+    c+=(g-.5)*.016*(.3+c);gl_FragColor=vec4(max(c,0.),1.);}`});
+composer.addPass(grain);composer.addPass(new OutputPass());
+
+function layout(){
+  const vh=2*10*Math.tan(THREE.MathUtils.degToRad(20)),vw=vh*camera.aspect,wide=camera.aspect>1.1;
+  const o=U.uO.value,hs=Math.min(1,vw*.9/10);
+  o[0].set(0,wide?.75:1.1,0,hs);
+  for(let i=1;i<5;i++)wide?o[i].set(vw*.25,0,0,Math.min(.95,vw*.07)):o[i].set(0,vh*.26,0,.62);
+  o[5].set(0,wide?.9:1.3,0,Math.min(1,vw*.9/8.5));
+}
+layout();
+
+const secs=[...document.querySelectorAll('main section')],navA=[...document.querySelectorAll('#nav a')];
+const secEl=document.getElementById('sec');
+let target=0,m=0;
+function prog(){
+  const c=scrollY+innerHeight/2;let v=0;
+  for(let i=0;i<secs.length;i++){const s=secs[i],top=s.offsetTop,h=s.offsetHeight;
+    if(c>=top+h/2){v=i;if(i<secs.length-1){const n=secs[i+1],mid=top+h/2,nmid=n.offsetTop+n.offsetHeight/2;v=i+Math.min(1,(c-mid)/(nmid-mid));}}}
+  target=Math.max(0,Math.min(secs.length-1,v));
+}
+addEventListener('scroll',prog,{passive:true});prog();m=target;
+
+const mouse=new THREE.Vector2(9,9),mw=new THREE.Vector3(99,99,0);
+addEventListener('pointermove',e=>{mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);});
+addEventListener('pointerleave',()=>mouse.set(9,9));
+const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
+
+let last=performance.now(),t0=last,shown=-1;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+  m+=(target-m)*Math.min(1,dt*(calm?8:3));if(Math.abs(target-m)<.0005)m=target;
+  U.uM.value=m;U.uT.value=t;grain.uniforms.uT.value=t;
+  if(Math.abs(mouse.x)<2){ray.setFromCamera(mouse,camera);ray.ray.intersectPlane(plane,hit);mw.lerp(hit,Math.min(1,dt*10));}else mw.set(99,99,0);
+  U.uMouse.value.copy(mw);
+  if(!calm){camera.position.x+=((Math.abs(mouse.x)<2?mouse.x:0)*.4-camera.position.x)*dt*2;camera.position.y+=((Math.abs(mouse.y)<2?mouse.y:0)*.25-camera.position.y)*dt*2;camera.lookAt(0,0,0);}
+  const idx=Math.round(m);
+  if(idx!==shown){shown=idx;secEl.textContent=String(idx+1).padStart(2,'0')+' / 06 · '+secs[idx].dataset.label;
+    navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[idx].id));}
+  composer.render();
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
+  composer.setSize(innerWidth,innerHeight);bloom.resolution.set(innerWidth,innerHeight);grain.uniforms.uRes.value.set(innerWidth,innerHeight);layout();prog();});
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
