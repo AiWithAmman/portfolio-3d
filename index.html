@@ -41,7 +41,7 @@ nav a:hover,nav a.on{color:var(--ink)}
 <style>
 main{position:relative;z-index:5}
 section{min-height:100vh;display:flex;align-items:center;padding:110px clamp(16px,5vw,64px) 90px}
-.pan{max-width:600px;width:100%;background:rgba(6,8,13,.6);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pan{max-width:560px;width:100%;text-shadow:0 1px 14px #05060a,0 0 30px #05060a}
 .k{font:500 12px var(--mono);color:var(--acc);display:block;margin-bottom:14px}
 h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:16px}
 .lead{color:#c9d0db;font-size:17px;max-width:60ch}
@@ -63,8 +63,8 @@ h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:16px}
 </section>
 
 <style>
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:26px;background:var(--line);border-radius:12px;overflow:hidden}
-.stats div{background:rgba(6,8,12,.75);padding:16px 18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:30px}
+.stats div{border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
 .stats b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;font-stretch:115%;line-height:1.1}
 .stats b.h{color:var(--hot)}
 .stats span{font-size:13.5px;color:var(--dim)}
@@ -84,9 +84,9 @@ h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:16px}
 </section>
 
 <style>
-.cards{display:grid;gap:12px;margin-top:6px}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(5,7,11,.55);transition:border-color .3s}
-.card:hover{border-color:rgba(158,201,255,.45)}
+.cards{display:grid;gap:8px;margin-top:10px}
+.card{border-top:1px solid rgba(255,255,255,.18);padding:20px 0 6px;transition:border-color .3s}
+.card:hover{border-color:var(--acc)}
 .card .m{font:500 12px var(--mono);color:var(--dim)}
 .card h3{font-size:20px;font-stretch:112%;margin:6px 0 8px}
 .card p{font-size:15px;color:#c5ccd7}
@@ -246,7 +246,7 @@ function spherePts(){
   for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,rad=Math.sqrt(1-y*y),phi=i*2.39996323;
     const shell=r()<.85,R=shell?2.3+(r()-.5)*.04:Math.cbrt(r())*1.6;
     out[i*3]=Math.cos(phi)*rad*R;out[i*3+1]=y*R;out[i*3+2]=Math.sin(phi)*rad*R;
-    if(r()<.12){const a=r()*Math.PI*2,R2=3.1+r()*.5;out[i*3]=Math.cos(a)*R2;out[i*3+1]=(r()-.5)*.05;out[i*3+2]=Math.sin(a)*R2;}}
+  }
   return out;
 }
 
